@@ -17,7 +17,8 @@ public class App {
             System.out.println("1. Add Student");
             System.out.println("2. View Students");
             System.out.println("3. Delete Student");
-            System.out.println("4. Exit");
+            System.out.println("4. Search Student");
+            System.out.println("5. Exit");
             System.out.print("Enter your choice: ");
 
             choice = scanner.nextInt();
@@ -38,14 +39,19 @@ public class App {
                     break;
 
                 case 4:
-                    System.out.println("Exiting...");
+                    searchStudent();
                     break;
+
+                case 5:
+    System.out.println("Exiting...");
+    break;
+        
 
                 default:
                     System.out.println("Invalid choice!");
             }
 
-        } while (choice != 4);
+        } while (choice != 5);
 
         scanner.close();
     }
@@ -87,4 +93,14 @@ public class App {
             }
         }
     }
+    static void searchStudent() {
+    System.out.print("Enter student name to search: ");
+    String name = scanner.nextLine();
+
+    if (students.contains(name)) {
+        System.out.println("Student found: " + name);
+    } else {
+        System.out.println("Student not found.");
+    }
+}
 }
